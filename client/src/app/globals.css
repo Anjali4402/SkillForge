@@ -7,9 +7,12 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
+  --font-sans: var(--font-inter), sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-heading: var(--font-geist), sans-serif;
+  --font-geist: var(--font-geist), sans-serif;
+  --font-inter: var(--font-inter), sans-serif;
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -39,6 +42,7 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -46,75 +50,160 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* Lumina LMS Theme Colors */
+  --color-surface-variant: var(--surface-variant);
+  --color-secondary-fixed-dim: var(--secondary-fixed-dim);
+  --color-error-container: var(--error-container);
+  --color-on-secondary: var(--on-secondary);
+  --color-inverse-primary: var(--inverse-primary);
+  --color-on-tertiary-fixed-variant: var(--on-tertiary-fixed-variant);
+  --color-on-surface: var(--on-surface);
+  --color-tertiary-fixed: var(--tertiary-fixed);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary: var(--on-primary);
+  --color-surface-container-high: var(--surface-container-high);
+  --color-surface-tint: var(--surface-tint);
+  --color-tertiary-container: var(--tertiary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  --color-on-background: var(--on-background);
+  --color-surface-dim: var(--surface-dim);
+  --color-on-secondary-fixed-variant: var(--on-secondary-fixed-variant);
+  --color-primary-fixed: var(--primary-fixed);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-error: var(--error);
+  --color-on-tertiary-fixed: var(--on-tertiary-fixed);
+  --color-secondary-fixed: var(--secondary-fixed);
+  --color-surface-container-low: var(--surface-container-low);
+  --color-outline-variant: var(--outline-variant);
+  --color-surface-container-highest: var(--surface-container-highest);
+  --color-on-error: var(--on-error);
+  --color-surface-container: var(--surface-container);
+  --color-tertiary: var(--tertiary);
+  --color-on-error-container: var(--on-error-container);
+  --color-on-primary-fixed-variant: var(--on-primary-fixed-variant);
+  --color-on-secondary-fixed: var(--on-secondary-fixed);
+  --color-inverse-surface: var(--inverse-surface);
+  --color-surface: var(--surface);
+  --color-on-surface-variant: var(--on-surface-variant);
+  --color-outline: var(--outline);
+  --color-surface-container-lowest: var(--surface-container-lowest);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-tertiary: var(--on-tertiary);
+  --color-tertiary-fixed-dim: var(--tertiary-fixed-dim);
+  --color-on-primary-fixed: var(--on-primary-fixed);
+  --color-surface-bright: var(--surface-bright);
+  --color-primary-fixed-dim: var(--primary-fixed-dim);
+  --color-on-secondary-container: var(--on-secondary-container);
+  --color-on-tertiary-container: var(--on-tertiary-container);
+
+  /* Spacing */
+  --spacing-margin-desktop: 64px;
+  --spacing-gutter: 24px;
+  --spacing-unit: 4px;
+  --spacing-margin-mobile: 20px;
+  --spacing-container-max: 1440px;
+
+  /* Typography Sizes */
+  --font-size-headline-md: 24px;
+  --font-size-headline-lg-mobile: 28px;
+  --font-size-body-md: 16px;
+  --font-size-display-lg: 48px;
+  --font-size-label-md: 14px;
+  --font-size-body-lg: 18px;
+  --font-size-label-sm: 12px;
+  --font-size-headline-lg: 32px;
 }
 
 :root {
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.145 0 0);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.205 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.97 0 0);
-  --secondary-foreground: oklch(0.205 0 0);
-  --muted: oklch(0.97 0 0);
-  --muted-foreground: oklch(0.556 0 0);
-  --accent: oklch(0.97 0 0);
-  --accent-foreground: oklch(0.205 0 0);
-  --destructive: oklch(0.577 0.245 27.325);
-  --border: oklch(0.922 0 0);
-  --input: oklch(0.922 0 0);
-  --ring: oklch(0.708 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --radius: 0.625rem;
-  --sidebar: oklch(0.985 0 0);
-  --sidebar-foreground: oklch(0.145 0 0);
-  --sidebar-primary: oklch(0.205 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.97 0 0);
-  --sidebar-accent-foreground: oklch(0.205 0 0);
-  --sidebar-border: oklch(0.922 0 0);
-  --sidebar-ring: oklch(0.708 0 0);
+  --background: #15121b;
+  --foreground: #e8dfee;
+  --card: #221e28;
+  --card-foreground: #e8dfee;
+  --popover: #1d1a24;
+  --popover-foreground: #e8dfee;
+  --primary: #d2bbff;
+  --primary-foreground: #3f008e;
+  --secondary: #89ceff;
+  --secondary-foreground: #00344d;
+  --muted: #37333e;
+  --muted-foreground: #ccc3d8;
+  --accent: #7c3aed;
+  --accent-foreground: #ede0ff;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --border: rgba(149, 141, 161, 0.15);
+  --input: rgba(149, 141, 161, 0.1);
+  --ring: #7c3aed;
+  --radius: 1rem;
+
+  /* Specific Design Variables */
+  --surface-variant: #37333e;
+  --secondary-fixed-dim: #89ceff;
+  --error-container: #93000a;
+  --on-secondary: #00344d;
+  --inverse-primary: #732ee4;
+  --on-tertiary-fixed-variant: #713700;
+  --on-surface: #e8dfee;
+  --tertiary-fixed: #ffdcc6;
+  --primary-container: #7c3aed;
+  --on-primary: #3f008e;
+  --surface-container-high: #2c2833;
+  --surface-tint: #d2bbff;
+  --tertiary-container: #a15100;
+  --on-primary-container: #ede0ff;
+  --on-background: #e8dfee;
+  --surface-dim: #15121b;
+  --on-secondary-fixed-variant: #004c6e;
+  --primary-fixed: #eaddff;
+  --inverse-on-surface: #332f39;
+  --error: #ffb4ab;
+  --on-tertiary-fixed: #301400;
+  --secondary-fixed: #c9e6ff;
+  --surface-container-low: #1d1a24;
+  --outline-variant: #4a4455;
+  --surface-container-highest: #37333e;
+  --on-error: #690005;
+  --surface-container: #221e28;
+  --tertiary: #ffb784;
+  --on-error-container: #ffdad6;
+  --on-primary-fixed-variant: #5a00c6;
+  --on-secondary-fixed: #001e2f;
+  --inverse-surface: #e8dfee;
+  --surface: #15121b;
+  --on-surface-variant: #ccc3d8;
+  --outline: #958da1;
+  --surface-container-lowest: #100d16;
+  --secondary-container: #00a2e6;
+  --on-tertiary: #4f2500;
+  --tertiary-fixed-dim: #ffb784;
+  --on-primary-fixed: #25005a;
+  --surface-bright: #3c3742;
+  --primary-fixed-dim: #d2bbff;
+  --on-secondary-container: #00344e;
+  --on-tertiary-container: #ffe0cd;
 }
 
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
-  --chart-1: oklch(0.87 0 0);
-  --chart-2: oklch(0.556 0 0);
-  --chart-3: oklch(0.439 0 0);
-  --chart-4: oklch(0.371 0 0);
-  --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+  --background: #15121b;
+  --foreground: #e8dfee;
+  --card: #221e28;
+  --card-foreground: #e8dfee;
+  --popover: #1d1a24;
+  --popover-foreground: #e8dfee;
+  --primary: #d2bbff;
+  --primary-foreground: #3f008e;
+  --secondary: #89ceff;
+  --secondary-foreground: #00344d;
+  --muted: #37333e;
+  --muted-foreground: #ccc3d8;
+  --accent: #7c3aed;
+  --accent-foreground: #ede0ff;
+  --destructive: #ffb4ab;
+  --destructive-foreground: #690005;
+  --border: rgba(149, 141, 161, 0.15);
+  --input: rgba(149, 141, 161, 0.1);
+  --ring: #7c3aed;
 }
 
 @layer base {
@@ -122,9 +211,73 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: hidden;
   }
   html {
-    @apply font-sans;
+    font-family: var(--font-inter), sans-serif;
   }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(21, 18, 27, 0.7);
+  backdrop-filter: blur(24px);
+  border: 1px solid rgba(149, 141, 161, 0.15);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+}
+
+.glass-card {
+  background: rgba(34, 30, 40, 0.4);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(149, 141, 161, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+  border-color: rgba(124, 58, 237, 0.4);
+  background: rgba(34, 30, 40, 0.6);
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 40px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(124, 58, 237, 0.1);
+}
+
+.primary-gradient {
+  background: linear-gradient(
+    135deg,
+    var(--primary-container) 0%,
+    var(--inverse-primary) 100%
+  );
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #d2bbff 0%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.cta-shadow {
+  box-shadow: 0 4px 14px 0 rgba(124, 58, 237, 0.39);
+}
+
+.section-spacing {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }
